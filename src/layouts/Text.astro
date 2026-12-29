@@ -19,7 +19,9 @@ const { title, description } = Astro.props;
 
 <style>
   main {
-    padding-block: 3rem 1rem;
+    max-width: 82rem;
+    margin: auto;
+    padding: 3rem var(--side) 1rem;
   }
 
   main :global(*) {
@@ -29,6 +31,8 @@ const { title, description } = Astro.props;
   h1 {
     margin: 2rem 0;
     font-size: clamp(2.4rem, 9vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
   }
 
   main :global(h2) {

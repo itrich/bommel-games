@@ -6,12 +6,14 @@
 }
 
 :root {
-  --sky: #cfe6ea;
-  --ink: #17323b;
+  --sky: #d6ebee;
+  --shade: #b4d8df;
+  --ink: #10353f;
   --wool: #a81a46;
   --yarn: #f2b23e;
   --night: #17120f;
   --candle: #f6ead4;
+  --side: clamp(1.25rem, 5vw, 4.5rem);
 }
 
 * {
@@ -25,7 +27,6 @@ body {
   font:
     400 1.25rem/1.5 Outfit,
     sans-serif;
-  overflow-x: hidden;
 }
 
 a {
@@ -42,24 +43,8 @@ a:hover {
   outline-offset: 3px;
 }
 
-main,
-footer {
-  max-width: 70rem;
-  margin: auto;
-  padding: 0 clamp(1.25rem, 5vw, 3rem);
-}
-
 h1 {
-  color: var(--wool);
-  font-size: clamp(3.9rem, 10vw, 8.25rem);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-}
-
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  padding-block: 3.5rem 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
 }

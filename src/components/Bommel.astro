@@ -1,78 +1,168 @@
 ---
-import front from '../assets/bommel/front.svg';
-import left from '../assets/bommel/left.svg';
-import right from '../assets/bommel/right.svg';
+import Pompon from './Pompon.astro';
+
+// From back to front. One high on the left, one low on the right: two above the big one would look like a mouse with ears.
+const HANGING = [
+  { place: 'right', colour: 'petrol' },
+  { place: 'left', colour: 'marigold' },
+  { place: 'front', colour: 'raspberry' },
+] as const;
 ---
 
-<span class="right"><img src={right.src} alt="" width="220" height="220" /></span>
-<span class="left"><img src={left.src} alt="" width="220" height="220" /></span>
-<span class="front"><img src={front.src} alt="" width="220" height="220" /></span>
+{/* All shadows first: they fall on the wall, not on another pompon. */}
+{
+  HANGING.map(({ place }) => (
+    <div class:list={['bommel', place]}>
+      <svg class="shade" data-place={place} aria-hidden="true">
+        <use href="#bommel-shade" />
+      </svg>
+    </div>
+  ))
+}
+{
+  HANGING.map(({ place, colour }) => (
+    <div class:list={['bommel', place]}>
+      <div class="thread" data-place={place}>
+        <div class="ball" data-colour={colour}>
+          <Pompon colour={colour} />
+        </div>
+      </div>
+    </div>
+  ))
+}
 
 <style>
   /*
-   * Each hangs from the top of the page on its thread and swings: --x from the right, --thread down to it.
-   * One high on the left, one low on the right: two above the big one would look like a mouse with ears.
+   * Each hangs from the top of the page on its thread: --x from the right, --thread down to it. The breeze moves the outer
+   * box, a push the inner one, both around the top end of the thread.
    */
-  span {
+  .bommel {
     position: absolute;
     top: 0;
     right: var(--x);
     width: var(--size);
     transform-origin: 50% 0;
-    animation: swing var(--time) ease-in-out infinite alternate;
+    will-change: rotate;
+    animation: breeze var(--time) ease-in-out infinite alternate;
   }
 
-  span::before {
+  .thread {
+    position: relative;
+    padding-top: var(--thread);
+    transform-origin: 50% 0;
+  }
+
+  .thread::before {
     content: '';
-    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(50% - 1px);
     width: 2px;
-    height: var(--thread);
-    margin: 0 auto calc(var(--size) * -0.08);
-    background: var(--colour);
+    height: calc(var(--thread) + var(--size) * 0.12);
+    background: var(--string);
   }
 
-  img {
+  .ball {
+    position: relative;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .ball:active {
+    cursor: grabbing;
+  }
+
+  .ball :global(.pompon) {
+    rotate: var(--turn, 0deg);
+  }
+
+  /* As soon as the canvas has faded in, the still pictures go. */
+  :global(.live) .shade,
+  :global(.live) .thread::before,
+  :global(.live) .ball :global(.pompon) {
+    visibility: hidden;
+    transition: visibility 0s 0.4s;
+  }
+
+  /* The closer the pompon is to us, the further away its shadow. */
+  .shade {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1;
+    margin-top: var(--thread);
+    translate: calc(var(--size) * var(--away)) calc(var(--size) * var(--away));
+    transform-origin: 50% calc(var(--thread) * -1);
+    fill: var(--shade);
   }
 
   .front {
-    --size: clamp(10rem, 29vw, 20.5rem);
-    --x: clamp(2.25rem, 7vw, 5rem);
-    --thread: clamp(3rem, 8vw, 6.5rem);
+    --size: clamp(11rem, 28vw, 25.5rem);
+    --x: clamp(3rem, 7vw, 6.5rem);
+    --thread: clamp(2.25rem, 5vw, 4.5rem);
     --time: 5s;
-    --colour: #a81a46;
+    --string: #a81a46;
+    --away: 0.13;
   }
 
   .left {
-    --size: clamp(5rem, 12vw, 8.5rem);
-    --x: clamp(13rem, 35vw, 25.5rem);
-    --thread: clamp(1.5rem, 3vw, 2.25rem);
+    --size: clamp(5rem, 12vw, 10.5rem);
+    --x: clamp(14rem, 41vw, 38rem);
+    --thread: clamp(1rem, 1.5vw, 1.25rem);
     --time: 4.2s;
-    --colour: #b3537a;
+    --string: #b8620c;
+    --away: 0.1;
+    --turn: -14deg;
   }
 
   .right {
-    --size: clamp(5.5rem, 15vw, 10.5rem);
-    --x: clamp(-0.75rem, -1vw, 0rem);
-    --thread: clamp(8.5rem, 25vw, 18.5rem);
+    --size: clamp(5.5rem, 14vw, 12.5rem);
+    --x: 0.25rem;
+    --thread: clamp(10.5rem, 29vw, 26rem);
     --time: 6s;
-    --colour: #b86c88;
+    --string: #0e4a59;
+    --away: 0.07;
+    --turn: 12deg;
   }
 
-  @keyframes swing {
+  @media (max-width: 60rem) {
+    .front {
+      --size: 39vw;
+      --x: 1.5vw;
+      --thread: 6vw;
+    }
+
+    .left {
+      --size: 15vw;
+      --x: 45vw;
+      --thread: 3.5vw;
+    }
+
+    .right {
+      --size: 19vw;
+      --x: 0.5vw;
+      --thread: 38vw;
+    }
+  }
+
+  @keyframes breeze {
     from {
-      rotate: -2.5deg;
+      rotate: -1.6deg;
     }
     to {
-      rotate: 2.5deg;
+      rotate: 1.6deg;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    span {
+    .bommel {
       animation: none;
     }
   }
 </style>
+
+<script>
+  import { letSwing } from '../bommel/swing';
+
+  letSwing(document.querySelector('header')!);
+</script>

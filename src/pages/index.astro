@@ -1,4 +1,7 @@
 ---
+import acrobat from '../assets/heroes/acrobat.webp';
+import alchemist from '../assets/heroes/alchemist.webp';
+import beastHunter from '../assets/heroes/beastHunter.webp';
 import kerkerLogo from '../assets/kerker-logo.png';
 import kerker from '../assets/kerker.jpg';
 import Bommel from '../components/Bommel.astro';
@@ -13,56 +16,95 @@ import Page from '../layouts/Page.astro';
 >
   <main>
     <header>
-      <Bommel />
-      <h1>Bommel Games</h1>
-      <p>
-        Meine Töchter und ich mögen Brettspiele. Und Videospiele. Also bringen wir gemeinsam unsere liebsten
-        Gesellschaftsspiele auf den Bildschirm, mit Helden und Geschichten, die wir selbst erfinden.
-      </p>
+      <canvas aria-hidden="true"></canvas>
+      <div>
+        <Bommel />
+        <h1>Bommel Games</h1>
+        <p>
+          Meine Töchter und ich mögen Brettspiele. Und Videospiele. Also bringen wir gemeinsam unsere liebsten
+          Gesellschaftsspiele auf den Bildschirm, mit Helden und Geschichten, die wir selbst erfinden.
+        </p>
+      </div>
     </header>
 
-    <Game
-      name="Kerker"
-      logo={kerkerLogo}
-      picture={kerker}
-      href="https://www.kerker.app"
-      soon="Bald bei Google Play"
-    >
+    <Game name="Kerker" logo={kerkerLogo} picture={kerker} heroes={[acrobat, alchemist, beastHunter]}>
       <p>
         Erkunde den Kerker, besiege Monster und stell dich dem Drachen. Ein Brettspiel für Tablet, Handy und Browser,
-        für 1 bis 5 Leute ab 7.
+        für 1 bis 5 Personen ab 7.
       </p>
+      <Fragment slot="actions">
+        <a class="play" href="https://www.kerker.app">Jetzt im Browser spielen</a>
+        <a href="https://blog.kerker.app">Wie es entsteht</a>
+      </Fragment>
       <Fragment slot="note">
-        Kostenlos, ohne Werbung und ohne Konto. Wie es entsteht, steht im
-        <a href="https://blog.kerker.app">Blog</a>.<br />
-        Inoffizielles Fanprojekt, inspiriert vom Brettspiel Karak.
+        Kostenlos, ohne Werbung und ohne Konto. Bald auch bei Google Play. Ein inoffizielles Fanprojekt, inspiriert vom
+        Brettspiel Karak.
       </Fragment>
     </Game>
   </main>
 </Page>
 
 <style>
+  /* A swinging pompon may leave the screen, the page stays as wide as it is. */
   header {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+
+  .live canvas {
+    opacity: 1;
+  }
+
+  header > div {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: end;
-    gap: 1.5rem;
-    min-height: 38.5rem;
-    padding-bottom: 4.5rem;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    max-width: 82rem;
+    min-height: clamp(37rem, 58vw, 51rem);
+    margin: auto;
+    padding: 0 var(--side) clamp(2.75rem, 5vw, 4.5rem);
   }
 
   h1,
   header p {
     position: relative;
+    z-index: 2;
+    pointer-events: none;
   }
 
   h1 {
-    max-width: 40rem;
+    max-width: min-content;
+    font-size: min(19vw, max(4.6rem, 13vw), 11.75rem);
   }
 
   header p {
-    max-width: 34rem;
-    font-size: clamp(1.125rem, 1.7vw, 1.3rem);
+    max-width: 35rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+  }
+
+  /* Narrow: the pompons hang beside the title, everything grows with the screen. */
+  @media (max-width: 60rem) {
+    header > div {
+      gap: 7vw;
+      min-height: 0;
+      padding-top: 22vw;
+    }
+
+    h1 {
+      font-size: 15vw;
+    }
   }
 </style>

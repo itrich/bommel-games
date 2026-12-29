@@ -1,0 +1,59 @@
+---
+import { type Colour, tones } from '../bommel/pompon';
+
+/** One paper pompon. Its shape stands once in the page (Page.astro), each only brings its colours. */
+interface Props {
+  colour: Colour;
+}
+---
+
+<svg class="pompon" aria-hidden="true" style={tones(Astro.props.colour).map((tone, index) => `--t${index}:${tone}`).join(';')}>
+  <use href="#bommel"></use>
+</svg>
+
+<style is:global>
+  .pompon {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  /* The folds in the paper. */
+  #bommel path:not([class]) {
+    stroke: var(--t1);
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .t0 {
+    fill: var(--t0);
+  }
+  .t1 {
+    fill: var(--t1);
+  }
+  .t2 {
+    fill: var(--t2);
+  }
+  .t3 {
+    fill: var(--t3);
+  }
+  .t4 {
+    fill: var(--t4);
+  }
+  .t5 {
+    fill: var(--t5);
+  }
+  .t6 {
+    fill: var(--t6);
+  }
+  .t7 {
+    fill: var(--t7);
+  }
+  .t8 {
+    fill: var(--t8);
+  }
+  .t9 {
+    fill: var(--t9);
+  }
+</style>
