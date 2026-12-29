@@ -2,33 +2,47 @@
 
 Die Seite zu den Spielen, die meine drei Töchter und ich zusammen machen. Das erste ist [Kerker](https://www.kerker.app).
 
-Reines HTML und CSS in [`site/`](site), ohne Bauwerkzeug, ohne Cookies und ohne Dateien von anderen Anbietern.
+Gebaut mit [Astro](https://astro.build). Heraus kommen reines HTML und CSS, ohne Cookies und ohne Dateien von anderen Anbietern.
 
 ## Ändern
 
-1. Datei in `site/` ändern und im Browser ansehen: `python3 -m http.server --directory site`, dann <http://localhost:8000>.
+Einmal einrichten, mit Node aus `.nvmrc` und [pnpm](https://pnpm.io/installation):
+
+```sh
+pnpm install
+cp .env.example .env
+```
+
+1. `pnpm dev` starten und <http://localhost:4321> öffnen. Änderungen siehst du sofort.
 2. Branch pushen und PR öffnen. Mit dem Merge nach `main` stellt GitHub Actions die Seite online.
 
-Ein neues Spiel bekommt in `site/index.html` einen eigenen Abschnitt `<section class="game">`.
+| Was | Wo |
+| --- | --- |
+| Startseite, Impressum, Datenschutz | `src/pages/` |
+| Farben und Schriften | `src/styles/site.css` |
+| Bommel, Bilder, Schriftdateien | `src/assets/` |
+| Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
+
+Bilder kommen in voller Größe nach `src/assets/`. Astro macht daraus kleinere für Handys.
 
 ## Impressum und Datenschutz
 
-Name, Anschrift und E-Mail stehen nicht im Repo, dort sind nur Platzhalter wie `${OPERATOR_NAME}`. Beim Veröffentlichen setzt
-[`fill-operator.sh`](fill-operator.sh) die Werte ein. Fehlt einer, bricht der Lauf ab, und die Seite bleibt, wie sie ist.
+Name, Anschrift und E-Mail stehen nicht im Repo. Auf deinem Rechner stehen dort die erfundenen Angaben aus `.env`, beim
+Veröffentlichen die echten. Fehlt eine, bricht der Lauf ab, und die Seite bleibt, wie sie ist.
 
 Sie liegen als Secrets im Repo (_Settings → Secrets and variables → Actions_), damit sie auch nicht in den öffentlichen Protokollen
 auftauchen: `OPERATOR_NAME`, `OPERATOR_STREET`, `OPERATOR_CITY`, `OPERATOR_COUNTRY`, `OPERATOR_EMAIL`.
 
 ## Eigene Domain verbinden
 
-1. _Settings → Pages → Custom domain_: Domain eintragen und beim Anbieter die
+1. _Settings → Pages → Custom domain_: `bommelgames.de` eintragen und beim Anbieter die
    [DNS-Einträge von GitHub](https://docs.github.com/de/pages/configuring-a-custom-domain-for-your-github-pages-site) setzen.
 2. _Enforce HTTPS_ einschalten.
-3. In `site/index.html` die Zeile `<meta name="robots" content="noindex" />` löschen. Bis dahin sollen Suchmaschinen die Seite nicht
-   aufnehmen.
+3. _Actions → Veröffentlichen → Run workflow_: Die Seite wird für die neue Adresse gebaut. Erst dort dürfen Suchmaschinen sie
+   aufnehmen, vorher steht `noindex` darin.
 
 ## Lizenzen
 
-- Bild und Schriftzug von Kerker (`site/images/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), „Kerker
+- Bild und Schriftzug von Kerker (`src/assets/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), „Kerker
   (https://kerker.app)“
-- Schriften Bagel Fat One und Figtree: SIL Open Font License, Texte in `site/fonts/`
+- Schriften Bagel Fat One und Figtree: SIL Open Font License, Texte in `src/assets/fonts/`

@@ -1,0 +1,117 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;
+  logo: ImageMetadata;
+  picture: ImageMetadata;
+  /** Where the game can be played. */
+  href: string;
+  /** Where else it will be, for example in a store. */
+  soon?: string;
+}
+
+const { name, logo, picture, href, soon } = Astro.props;
+---
+
+<section>
+  <Image
+    class="picture"
+    src={picture}
+    alt=""
+    widths={[768, 1152, 1536]}
+    sizes="(max-width: 48rem) 48rem, 72rem"
+  />
+  <h2>
+    <Image class="logo" src={logo} alt={name} widths={[416, 768]} sizes="(max-width: 38rem) 13rem, 24rem" />
+  </h2>
+  <slot />
+  <div class="actions">
+    <a href={href}>Jetzt im Browser spielen</a>
+    {soon && <span>{soon}</span>}
+  </div>
+  <small><slot name="note" /></small>
+</section>
+
+<style>
+  section {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    overflow: hidden;
+    min-height: clamp(30rem, 56vw, 38rem);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border-radius: 1.75rem;
+    color: var(--candle);
+    background: var(--night);
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  /* Dark at the bottom, so the text can be read. */
+  section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#17120f00 20%, #17120fe6 72%);
+  }
+
+  section :global(:focus-visible) {
+    outline-color: var(--candle);
+  }
+
+  .logo {
+    display: block;
+    width: clamp(13rem, 34vw, 24rem);
+    height: auto;
+    margin: 0 0 0.25rem -0.75rem;
+  }
+
+  section :global(p) {
+    max-width: 36rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1rem;
+  }
+
+  .actions > * {
+    padding: 0.7rem 1.3rem;
+    border: 2px solid var(--yarn);
+    border-radius: 99rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .actions a {
+    background: var(--yarn);
+    color: #2a1a08;
+  }
+
+  .actions a:hover {
+    background: #ffc75c;
+  }
+
+  .actions span {
+    border-color: #f6ead480;
+  }
+
+  small {
+    font-size: 0.9rem;
+  }
+</style>
