@@ -19,8 +19,9 @@ cp .env.example .env
 | Was | Wo |
 | --- | --- |
 | Startseite, Impressum, Datenschutz | `src/pages/` |
-| Farben und Schriften | `src/styles/site.css` |
-| Bommel, Bilder, Schriftdateien | `src/assets/` |
+| Farben und Schrift | `src/styles/site.css` |
+| Bilder und Schriftdatei | `src/assets/` |
+| Die drei Bommel | gezeichnet von `src/assets/bommel/draw.py`, aufgehängt in `src/components/Bommel.astro` |
 | Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
 
 Bilder kommen in voller Größe nach `src/assets/`. Astro macht daraus kleinere für Handys.
@@ -45,4 +46,4 @@ auftauchen: `OPERATOR_NAME`, `OPERATOR_STREET`, `OPERATOR_CITY`, `OPERATOR_COUNT
 
 - Bild und Schriftzug von Kerker (`src/assets/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), „Kerker
   (https://kerker.app)“
-- Schriften Bagel Fat One und Figtree: SIL Open Font License, Texte in `src/assets/fonts/`
+- Schrift Outfit: SIL Open Font License, Text in `src/assets/fonts/`

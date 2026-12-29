@@ -1,19 +1,14 @@
 @font-face {
-  font-family: Bagel;
-  src: url(../assets/fonts/bagel-fat-one.woff2);
-  font-display: swap;
-}
-@font-face {
-  font-family: Figtree;
-  src: url(../assets/fonts/figtree.woff2);
-  font-weight: 300 900;
+  font-family: Outfit;
+  src: url(../assets/fonts/outfit.woff2);
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
   --sky: #cfe6ea;
   --ink: #17323b;
-  --wool: #b81f4d;
+  --wool: #a81a46;
   --yarn: #f2b23e;
   --night: #17120f;
   --candle: #f6ead4;
@@ -28,7 +23,7 @@ body {
   background: var(--sky);
   color: var(--ink);
   font:
-    500 1.125rem/1.6 Figtree,
+    400 1.25rem/1.5 Outfit,
     sans-serif;
   overflow-x: hidden;
 }
@@ -38,6 +33,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
+a:hover {
+  color: var(--wool);
+}
+
 :focus-visible {
   outline: 3px solid var(--wool);
   outline-offset: 3px;
@@ -45,23 +44,22 @@ a {
 
 main,
 footer {
-  max-width: 72rem;
+  max-width: 70rem;
   margin: auto;
   padding: 0 clamp(1.25rem, 5vw, 3rem);
 }
 
 h1 {
   color: var(--wool);
-  font:
-    400 clamp(3.4rem, 11.5vw, 8.6rem) / 0.86 Bagel,
-    sans-serif;
-  letter-spacing: -0.015em;
+  font-size: clamp(3.9rem, 10vw, 8.25rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
 }
 
 footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.75rem;
-  padding-block: 1.5rem 2.5rem;
-  font-size: 1rem;
+  padding-block: 3.5rem 3rem;
 }
