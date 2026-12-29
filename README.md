@@ -24,6 +24,7 @@ cp .env.example .env
 | Farben und Schrift | `src/styles/site.css` |
 | Bilder und Schriftdatei | `src/assets/` |
 | Die drei Bommel | aufgehängt in `src/components/Bommel.astro`, der Rest in `src/bommel/` |
+| Symbole für Tab und Startbildschirm | gezeichnet von `src/bommel/icon.ts`, ausgegeben von `icon…`, `favicon…` und `manifest…` in `src/pages/` |
 | Bild für geteilte Links | `src/assets/share.jpg`, ein Bildschirmfoto des Seitenkopfs mit 1200 × 630 Pixeln |
 | Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
 
@@ -39,6 +40,7 @@ darüber, das anfangs genauso aussieht. Dann wandert ein Licht über die Bommel,
 | --- | --- |
 | `pompon.ts` | die Form: Blätter, Farben, Licht. Wer den Bommel ändern will, fängt hier an |
 | `drawing.ts` | macht daraus beim Bauen die Zeichnung |
+| `icon.ts` | macht daraus beim Bauen die Symbole. Für den Browser-Tab gibt es ein eigenes, einfacheres Zeichen |
 | `mesh.ts`, `shaders.ts`, `webgl.ts` | machen daraus im Browser das räumliche Bild |
 | `pendulum.ts` | rechnet aus, wie ein Bommel am Faden schwingt |
 | `swing.ts` | verbindet Maus, Finger und Scrollen mit dem Schwingen |

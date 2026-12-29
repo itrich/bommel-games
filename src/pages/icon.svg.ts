@@ -1,11 +1,4 @@
-import { drawing, tones, VIEW_BOX } from '../bommel/drawing';
-import { CORE, SCALE } from '../bommel/pompon';
+import { sign } from '../bommel/icon';
 
-/** The raspberry pompon for the browser tab. */
-export const GET = () => {
-  const colours = tones('raspberry');
-  const petals = drawing().map(({ outline, tone }) => `<path d="${outline}" fill="${colours[tone]}"/>`);
-  return new Response(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW_BOX}"><circle r="${SCALE * CORE}" fill="${colours[0]}"/>${petals.join('')}</svg>`,
-  );
-};
+/** For browser tabs. */
+export const GET = () => new Response(sign());
