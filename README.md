@@ -15,6 +15,7 @@ cp .env.example .env
 ```
 
 1. `pnpm dev` starten und <http://localhost:4321> öffnen. Änderungen siehst du sofort.
+   `pnpm build` prüft den Code und baut die Seite so, wie sie online geht.
 2. Branch pushen und PR öffnen. Mit dem Merge nach `main` stellt GitHub Actions die Seite online.
 
 | Was | Wo |
@@ -22,7 +23,8 @@ cp .env.example .env
 | Startseite, Impressum, Datenschutz | `src/pages/` |
 | Farben und Schrift | `src/styles/site.css` |
 | Bilder und Schriftdatei | `src/assets/` |
-| Die drei Bommel | Form und Farben in `src/bommel/pompon.ts`, Bewegung in `src/bommel/swing.ts`, aufgehängt in `src/components/Bommel.astro` |
+| Die drei Bommel | aufgehängt in `src/components/Bommel.astro`, der Rest in `src/bommel/` |
+| Bild für geteilte Links | `src/assets/share.jpg`, ein Bildschirmfoto des Seitenkopfs mit 1200 × 630 Pixeln |
 | Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
 
 Bilder kommen in voller Größe nach `src/assets/`. Astro macht daraus kleinere für Handys. Die Helden vor dem Kerker sind freigestellt,
@@ -30,8 +32,19 @@ ihr Hintergrund ist durchsichtig.
 
 ## Die Bommel
 
-Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt `src/bommel/webgl.ts`
-dieselben Bommel dreidimensional darüber. Bei der Zeichnung bleibt es, wenn
+Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt sich ein Bild in WebGL
+darüber, das anfangs genauso aussieht. Dann wandert ein Licht über die Bommel, und Blatt für Blatt werden sie räumlich.
+
+| Datei in `src/bommel/` | Aufgabe |
+| --- | --- |
+| `pompon.ts` | die Form: Blätter, Farben, Licht. Wer den Bommel ändern will, fängt hier an |
+| `drawing.ts` | macht daraus beim Bauen die Zeichnung |
+| `mesh.ts`, `shaders.ts`, `webgl.ts` | machen daraus im Browser das räumliche Bild |
+| `pendulum.ts` | rechnet aus, wie ein Bommel am Faden schwingt |
+| `swing.ts` | verbindet Maus, Finger und Scrollen mit dem Schwingen |
+| `live.ts` | entscheidet, ob und wann das räumliche Bild kommt und wieder geht |
+
+Bei der Zeichnung bleibt es, wenn
 
 - das Gerät keine Grafikkarte, weniger als vier Prozessorkerne oder weniger als 4 GB Speicher meldet,
 - jemand Daten sparen oder keine Bewegung sehen will,
