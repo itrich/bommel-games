@@ -1,0 +1,42 @@
+---
+import Page from './Page.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Page title={`${title} – Bommel Games`} description={description}>
+  <main>
+    <a href={import.meta.env.BASE_URL}>Zurück zu Bommel Games</a>
+    <h1>{title}</h1>
+    <slot />
+  </main>
+</Page>
+
+<style>
+  main {
+    padding-block: 3rem 1rem;
+  }
+
+  main :global(*) {
+    max-width: 42rem;
+  }
+
+  h1 {
+    margin: 2rem 0;
+    font-size: clamp(2.4rem, 9vw, 4rem);
+  }
+
+  main :global(h2) {
+    margin: 2rem 0 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  main :global(p + p) {
+    margin-top: 0.8rem;
+  }
+</style>

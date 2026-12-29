@@ -1,0 +1,24 @@
+---
+import {
+  OPERATOR_CITY,
+  OPERATOR_COUNTRY,
+  OPERATOR_EMAIL,
+  OPERATOR_NAME,
+  OPERATOR_STREET,
+} from 'astro:env/server';
+---
+
+<address>
+  {OPERATOR_NAME}<br />
+  {OPERATOR_STREET}<br />
+  {OPERATOR_CITY}<br />
+  {OPERATOR_COUNTRY}<br />
+  E-Mail: <a href={`mailto:${OPERATOR_EMAIL}`}>{OPERATOR_EMAIL}</a>
+</address>
+
+<style>
+  address {
+    margin-top: 0.8rem;
+    font-style: normal;
+  }
+</style>

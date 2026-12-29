@@ -1,0 +1,68 @@
+---
+import kerkerLogo from '../assets/kerker-logo.png';
+import kerker from '../assets/kerker.jpg';
+import Bommel from '../components/Bommel.astro';
+import Game from '../components/Game.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Bommel Games"
+  description="Meine Töchter und ich bringen unsere liebsten Gesellschaftsspiele auf den Bildschirm."
+  listed
+>
+  <main>
+    <header>
+      <Bommel />
+      <h1>Bommel Games</h1>
+      <p>
+        Meine Töchter und ich mögen Brettspiele. Und Videospiele. Also bringen wir gemeinsam unsere liebsten
+        Gesellschaftsspiele auf den Bildschirm, mit Helden und Geschichten, die wir selbst erfinden.
+      </p>
+    </header>
+
+    <Game
+      name="Kerker"
+      logo={kerkerLogo}
+      picture={kerker}
+      href="https://www.kerker.app"
+      soon="Bald bei Google Play"
+    >
+      <p>
+        Erkunde den Kerker, besiege Monster und stell dich dem Drachen. Ein Brettspiel für Tablet, Handy und Browser,
+        für 1 bis 5 Leute ab 7.
+      </p>
+      <Fragment slot="note">
+        Kostenlos, ohne Werbung und ohne Konto. Wie es entsteht, steht im
+        <a href="https://blog.kerker.app">Blog</a>.<br />
+        Inoffizielles Fanprojekt, inspiriert vom Brettspiel Karak.
+      </Fragment>
+    </Game>
+  </main>
+</Page>
+
+<style>
+  header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 1.5rem;
+    min-height: 38.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  h1,
+  header p {
+    position: relative;
+  }
+
+  h1 {
+    max-width: 40rem;
+  }
+
+  header p {
+    max-width: 34rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.3rem);
+  }
+</style>
