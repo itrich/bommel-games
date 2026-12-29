@@ -5,7 +5,7 @@ import type { Colour, Vector } from './pompon';
 import type { Hanging } from './webgl';
 
 const DEGREE = Math.PI / 180;
-/** As far as the CSS animation `breeze` in Bommel.astro. */
+/** As far as the CSS animation `breeze` in Bommel.astro, which is a sine too. */
 const BREEZE = 1.6 * DEGREE;
 
 interface Body {
@@ -37,14 +37,16 @@ function hang(ball: HTMLElement, header: HTMLElement): Body {
   };
 }
 
-/** Where the page has put it. */
-function measure({ ball, hanging }: Body) {
+/** Where the page has put it. To fractions of a pixel, or it would jump when the drawing goes; offsetLeft and the like round. */
+function measure({ ball, hanging }: Body, header: HTMLElement) {
   const bommel = ball.closest<HTMLElement>('.bommel')!;
-  const size = ball.offsetWidth;
+  const style = getComputedStyle(bommel);
+  const size = parseFloat(style.width);
+  const box = bommel.offsetParent!.getBoundingClientRect();
   hanging.size = size;
-  hanging.x = (bommel.offsetParent as HTMLElement).offsetLeft + bommel.offsetLeft + size / 2;
-  hanging.reach = ball.offsetTop + size / 2;
-  hanging.shadow = size * parseFloat(getComputedStyle(bommel).getPropertyValue('--away'));
+  hanging.x = box.left - header.getBoundingClientRect().left + parseFloat(style.left) + size / 2;
+  hanging.reach = parseFloat(getComputedStyle(ball.parentElement!).paddingTop) + size / 2;
+  hanging.shadow = size * parseFloat(style.getPropertyValue('--away'));
 }
 
 /** From our view to the pompon's own, which has turned around its thread. */
@@ -53,14 +55,14 @@ function untwist([right, down, near]: Vector, twist: number): Vector {
   return [right * cos - near * sin, down, right * sin + near * cos];
 }
 
-/** What the WebGL picture shows on top of the swinging: breeze, bent petals. Starts out exactly like the drawing. */
-function pose({ breeze, pendulum, hanging }: Body, { seconds, awake }: { seconds: number; awake: number }) {
+/** What the WebGL picture shows on top of the swinging. While it is not `free`, no more than the drawing can show too. */
+function pose({ breeze, pendulum, hanging }: Body, { seconds, free }: { seconds: number; free: number }) {
   const beat = Number(breeze?.currentTime ?? 0) / Number(breeze?.effect?.getTiming().duration ?? 1);
   hanging.side = pendulum.side - BREEZE * Math.cos(Math.PI * beat);
-  hanging.front = pendulum.front + awake * 0.03 * Math.sin(seconds * 0.9 + hanging.x);
-  hanging.twist = pendulum.twist + awake * 0.16 * Math.sin(seconds * 0.55 + hanging.reach);
-  const right = within(0.16, pendulum.sideSpeed * 0.09);
-  const near = within(0.16, pendulum.frontSpeed * -0.09);
+  hanging.front = free * (pendulum.front + 0.03 * Math.sin(seconds * 0.9 + hanging.x));
+  hanging.twist = free * (pendulum.twist + 0.16 * Math.sin(seconds * 0.55 + hanging.reach));
+  const right = free * within(0.16, pendulum.sideSpeed * 0.09);
+  const near = free * within(0.16, pendulum.frontSpeed * -0.09);
   hanging.wind = untwist([right, Math.abs(right) * 0.2, near], hanging.twist);
 }
 
@@ -160,7 +162,7 @@ export function letSwing(header: HTMLElement) {
     if (picture.isOn()) wake();
   }).observe(header);
   new ResizeObserver(() => {
-    bodies.forEach(measure);
+    for (const body of bodies) measure(body, header);
     picture.resize();
   }).observe(header);
   document.addEventListener('visibilitychange', picture.rest);

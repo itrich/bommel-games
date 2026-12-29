@@ -12,7 +12,7 @@ const HANGING = [
 {/* All shadows first: they fall on the wall, not on another pompon. */}
 {
   HANGING.map(({ place }) => (
-    <div class:list={['bommel', place]}>
+    <div class:list={['bommel', 'cast', place]}>
       <svg class="shade" data-place={place} aria-hidden="true">
         <use href="#bommel-shade" />
       </svg>
@@ -43,7 +43,13 @@ const HANGING = [
     width: var(--size);
     transform-origin: 50% 0;
     will-change: rotate;
-    animation: breeze var(--time) ease-in-out infinite alternate;
+    /* This curve is a sine, swing.ts goes on with one. */
+    animation: breeze var(--time) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+
+  /* The closer the pompon is to us, the further away its shadow. */
+  .cast {
+    translate: calc(var(--size) * var(--away)) calc(var(--size) * var(--away));
   }
 
   .thread {
@@ -77,21 +83,26 @@ const HANGING = [
     rotate: var(--turn, 0deg);
   }
 
-  /* As soon as the canvas has faded in, the still pictures go. */
+  /* Or the browser would draw the edges anew when the fading starts, which shows. */
+  .shade,
+  .thread::before,
+  .ball :global(.pompon) {
+    will-change: opacity;
+  }
+
+  /* The drawing goes once the canvas has faded in over it, --fade comes from live.ts. */
   :global(.live) .shade,
   :global(.live) .thread::before,
   :global(.live) .ball :global(.pompon) {
-    visibility: hidden;
-    transition: visibility 0s 0.5s;
+    opacity: 0;
+    transition: opacity 1s var(--fade);
   }
 
-  /* The closer the pompon is to us, the further away its shadow. */
   .shade {
     display: block;
     width: 100%;
     aspect-ratio: 1;
     margin-top: var(--thread);
-    translate: calc(var(--size) * var(--away)) calc(var(--size) * var(--away));
     transform-origin: 50% calc(var(--thread) * -1);
     fill: var(--shade);
   }

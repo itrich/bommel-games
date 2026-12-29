@@ -24,6 +24,7 @@ cp .env.example .env
 | Farben und Schrift | `src/styles/site.css` |
 | Bilder und Schriftdatei | `src/assets/` |
 | Die drei Bommel | aufgehängt in `src/components/Bommel.astro`, der Rest in `src/bommel/` |
+| Symbole für Tab und Startbildschirm | gezeichnet von `src/bommel/icon.ts`, ausgegeben von `icon…`, `favicon…` und `manifest…` in `src/pages/` |
 | Bild für geteilte Links | `src/assets/share.jpg`, ein Bildschirmfoto des Seitenkopfs mit 1200 × 630 Pixeln |
 | Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
 
@@ -33,12 +34,14 @@ ihr Hintergrund ist durchsichtig.
 ## Die Bommel
 
 Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt sich ein Bild in WebGL
-darüber, das anfangs genauso aussieht. Dann wandert ein Licht über die Bommel, und Blatt für Blatt werden sie räumlich.
+darüber, das anfangs genauso aussieht und in sechs Sekunden langsam räumlich wird. Damit man den Wechsel nicht sieht, müssen beide
+Bilder am Anfang gleich sein: Was die Zeichnung zeigt, steht deshalb in `pompon.ts`, und beide Bilder nehmen es von dort.
 
 | Datei in `src/bommel/` | Aufgabe |
 | --- | --- |
 | `pompon.ts` | die Form: Blätter, Farben, Licht. Wer den Bommel ändern will, fängt hier an |
 | `drawing.ts` | macht daraus beim Bauen die Zeichnung |
+| `icon.ts` | macht daraus beim Bauen die Symbole. Für den Browser-Tab gibt es ein eigenes, einfacheres Zeichen |
 | `mesh.ts`, `shaders.ts`, `webgl.ts` | machen daraus im Browser das räumliche Bild |
 | `pendulum.ts` | rechnet aus, wie ein Bommel am Faden schwingt |
 | `swing.ts` | verbindet Maus, Finger und Scrollen mit dem Schwingen |

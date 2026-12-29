@@ -111,8 +111,8 @@ export function createStage(canvas: HTMLCanvasElement, wallColour: string) {
       gl.viewport(0, 0, canvas.width, canvas.height);
     },
 
-    /** From back to front. `awake` from 0, like the drawing, to 1, all paper. */
-    draw(pompons: Hanging[], seconds: number, awake: number) {
+    /** From back to front. `awake` from 0, like the drawing, to 1, all paper; `free` likewise for the petals' own movement. */
+    draw(pompons: Hanging[], { seconds, awake, free }: { seconds: number; awake: number; free: number }) {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
       const drawPompon = (one: Hanging, middle: [number, number], depth: number, isShadow: boolean) => {
@@ -126,6 +126,7 @@ export function createStage(canvas: HTMLCanvasElement, wallColour: string) {
           light: LIGHT,
           seconds,
           awake,
+          free,
           wind: one.wind,
           finger: [...one.finger, one.ruffled],
           dark,
