@@ -1,6 +1,6 @@
 # Bommel Games
 
-Die Seite zu den Spielen, die meine Tochter und ich zusammen machen. Das erste ist [Kerker](https://www.kerker.app).
+Die Seite zu den Spielen, die meine drei Töchter und ich zusammen machen. Das erste ist [Kerker](https://www.kerker.app).
 
 Reines HTML und CSS in [`site/`](site), ohne Bauwerkzeug, ohne Cookies und ohne Dateien von anderen Anbietern.
 
