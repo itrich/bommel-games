@@ -1,6 +1,9 @@
 ---
 import '../styles/site.css';
-import bommel from '../assets/bommel/front.svg';
+import icon from '../assets/bommel/icon.svg';
+import bommel from '../assets/bommel/bommel.svg?raw';
+import outfit from '../assets/fonts/outfit.woff2?url';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -10,7 +13,6 @@ interface Props {
 }
 
 const { title, description, listed } = Astro.props;
-const home = import.meta.env.BASE_URL;
 const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
 ---
 
@@ -22,14 +24,13 @@ const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
     <title>{title}</title>
     <meta name="description" content={description} />
     {!(listed && ownDomain) && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#cfe6ea" />
-    <link rel="icon" href={bommel.src} type="image/svg+xml" />
+    <meta name="theme-color" content="#d6ebee" />
+    <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={icon.src} type="image/svg+xml" />
   </head>
   <body>
+    <div hidden set:html={bommel} />
     <slot />
-    <footer>
-      <a href={`${home}impressum/`}>Impressum</a>
-      <a href={`${home}datenschutz/`}>Datenschutz</a>
-    </footer>
+    <Footer />
   </body>
 </html>

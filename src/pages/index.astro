@@ -13,12 +13,14 @@ import Page from '../layouts/Page.astro';
 >
   <main>
     <header>
-      <Bommel />
-      <h1>Bommel Games</h1>
-      <p>
-        Meine Töchter und ich mögen Brettspiele. Und Videospiele. Also bringen wir gemeinsam unsere liebsten
-        Gesellschaftsspiele auf den Bildschirm, mit Helden und Geschichten, die wir selbst erfinden.
-      </p>
+      <div>
+        <Bommel />
+        <h1>Bommel Games</h1>
+        <p>
+          Meine Töchter und ich mögen Brettspiele. Und Videospiele. Also bringen wir gemeinsam unsere liebsten
+          Gesellschaftsspiele auf den Bildschirm, mit Helden und Geschichten, die wir selbst erfinden.
+        </p>
+      </div>
     </header>
 
     <Game
@@ -42,27 +44,35 @@ import Page from '../layouts/Page.astro';
 </Page>
 
 <style>
+  /* A swinging pompon may leave the screen, the page stays as wide as it is. */
   header {
+    overflow-x: clip;
+  }
+
+  header > div {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: end;
-    gap: 1.5rem;
-    min-height: 38.5rem;
-    padding-bottom: 4.5rem;
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    max-width: 82rem;
+    min-height: clamp(37rem, 58vw, 51rem);
+    margin: auto;
+    padding: 0 var(--side) clamp(2.75rem, 5vw, 4.5rem);
   }
 
   h1,
-  header p {
+  p {
     position: relative;
   }
 
   h1 {
-    max-width: 40rem;
+    max-width: min-content;
+    font-size: min(19vw, max(4.6rem, 13vw), 11.75rem);
   }
 
   header p {
-    max-width: 34rem;
-    font-size: clamp(1.125rem, 1.7vw, 1.3rem);
+    max-width: 35rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.4rem);
   }
 </style>

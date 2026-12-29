@@ -1,0 +1,72 @@
+---
+import Pompon from './Pompon.astro';
+
+const home = import.meta.env.BASE_URL;
+---
+
+<footer>
+  <div class="thread" aria-hidden="true">
+    <svg viewBox="0 0 250 64" width="250" height="64">
+      <path d="M0 63C60 63 98 59 122 42C150 22 140 2 121 6C97 11 106 57 152 60C186 62 214 50 250 58"></path>
+    </svg>
+    <div><Pompon colour="marigold" /></div>
+  </div>
+  <nav>
+    <a href={`${home}impressum/`}>Impressum</a>
+    <a href={`${home}datenschutz/`}>Datenschutz</a>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    max-width: 82rem;
+    margin: auto;
+    padding: 2.5rem var(--side) 2rem;
+  }
+
+  /* A pompon has rolled away, its thread is the line above the links. */
+  .thread {
+    display: flex;
+    align-items: end;
+  }
+
+  .thread::before {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: #b8620c;
+  }
+
+  .thread svg {
+    flex: 0 1 auto;
+    min-width: 0;
+    fill: none;
+    stroke: #b8620c;
+    stroke-width: 2;
+  }
+
+  .thread div {
+    flex: none;
+    width: 3.5rem;
+    margin-left: -0.75rem;
+    rotate: 40deg;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.75rem;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: 350;
+  }
+
+  a {
+    padding-block: 0.6rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+</style>
