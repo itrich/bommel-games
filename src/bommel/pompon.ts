@@ -82,6 +82,22 @@ export function petals(): Petal[] {
   }).flat();
 }
 
+/** Where a petal has corners: from its foot to its tip, and from the fold to its edge. Both pictures take the same. */
+export const FAR = [0, 0.3, 0.6, 0.8, 1];
+export const ACROSS = [0, 0.35, 0.7, 1];
+
+/** Joins corners that lie in rows to triangles. */
+export function weave(rows: number, columns: number) {
+  const triangles: [number, number, number][] = [];
+  for (let row = 0; row < rows - 1; row++) {
+    for (let column = 0; column < columns - 1; column++) {
+      const corner = row * columns + column;
+      triangles.push([corner, corner + 1, corner + columns], [corner + columns, corner + 1, corner + columns + 1]);
+    }
+  }
+  return triangles;
+}
+
 /** A point of a petal: `side` from -1 to 1 across it, `far` from 0 at its foot to 1 at its tip. */
 export function point({ out, along, across, length, width, lean, cut }: Petal, side: number, far: number): Vector {
   const half =
@@ -100,6 +116,12 @@ export function point({ out, along, across, length, width, lean, cut }: Petal, s
 export function facing({ out, along }: Petal): Vector {
   return normalize([0, 1, 2].map((axis) => out[axis]! + along[axis]! * 0.25) as Vector);
 }
+
+/** In the drawing only petals that face us more than this have a line for their fold, at the rim we see their edge. */
+export const LOOKS_AT_US = 0.3;
+
+/** The drawing paints whole petals from back to front, by this depth. */
+export const drawnDepth = (petal: Petal) => point(petal, 0, 0.7)[2];
 
 /** The one tone a petal has in the drawing, from 0 (shadow) to 9 (light). */
 export function drawnTone(petal: Petal) {

@@ -1,6 +1,6 @@
 /** The raspberry pompon as an icon, as SVG. Only the build needs it. */
 import sharp from 'sharp';
-import { drawing, silhouette, tones } from './drawing';
+import { drawing, SHADOW_CIRCLE, silhouette, tones } from './drawing';
 import { CORE, SCALE } from './pompon';
 
 const COLOURS = tones('raspberry');
@@ -39,13 +39,13 @@ export function sign() {
 
 /** For home screens: the pompon on its thread. Phones cut the corners off, so everything important stays in the middle. */
 export function hanging() {
-  const petals = drawing().map(
+  const petals = drawing.map(
     ({ outline, fold, tone }) =>
       `<path d="${outline}" fill="${COLOURS[tone]}"/>${fold ? `<path d="${fold}" stroke="${COLOURS[1]}" stroke-width="5" stroke-linecap="round" opacity=".55"/>` : ''}`,
   );
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-620 -670 1240 1240">
     <rect x="-620" y="-670" width="1240" height="1240" fill="${SKY}"/>
-    <g transform="translate(52 52)" fill="${SHADE}"><circle r="330"/><path d="${silhouette()}"/></g>
+    <g transform="translate(52 52)" fill="${SHADE}"><circle r="${SHADOW_CIRCLE}"/><path d="${silhouette}"/></g>
     <path d="M0 -670V0" stroke="${THREAD}" stroke-width="14"/>
     <circle r="${SCALE * CORE}" fill="${COLOURS[0]}"/>${petals.join('')}</svg>`;
 }

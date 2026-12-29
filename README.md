@@ -34,7 +34,8 @@ ihr Hintergrund ist durchsichtig.
 ## Die Bommel
 
 Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt sich ein Bild in WebGL
-darüber, das anfangs genauso aussieht und in fünf Sekunden langsam räumlich wird.
+darüber, das anfangs genauso aussieht und in sechs Sekunden langsam räumlich wird. Damit man den Wechsel nicht sieht, müssen beide
+Bilder am Anfang gleich sein: Was die Zeichnung zeigt, steht deshalb in `pompon.ts`, und beide Bilder nehmen es von dort.
 
 | Datei in `src/bommel/` | Aufgabe |
 | --- | --- |

@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { drawing, silhouette, VIEW_BOX } from '../bommel/drawing';
+import { drawing, SHADOW_CIRCLE, silhouette, VIEW_BOX } from '../bommel/drawing';
 import { CORE, SCALE } from '../bommel/pompon';
 import outfit from '../assets/fonts/outfit.woff2?url';
 import share from '../assets/share.jpg';
@@ -56,7 +56,7 @@ const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
       <symbol id="bommel" viewBox={VIEW_BOX}>
         <circle r={core} class="t0"></circle>
         {
-          drawing().map(({ outline, fold, tone }) => (
+          drawing.map(({ outline, fold, tone }) => (
             <>
               <path class={`t${tone}`} d={outline} />
               {fold && <path d={fold} />}
@@ -65,8 +65,8 @@ const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
         }
       </symbol>
       <symbol id="bommel-shade" viewBox={VIEW_BOX}>
-        <circle r="330"></circle>
-        <path d={silhouette()}></path>
+        <circle r={SHADOW_CIRCLE}></circle>
+        <path d={silhouette}></path>
       </symbol>
     </svg>
     <slot />

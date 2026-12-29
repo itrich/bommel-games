@@ -8,10 +8,14 @@ import type { Hanging, Stage } from './webgl';
 const TOO_SLOW = 27;
 /** So many pictures are watched before deciding; the first ones are always slow. */
 const [WATCHED, WARM_UP] = [50, 10];
-/** Plenty, also for a large screen. */
-const MOST_PIXELS = 3e6;
-/** Seconds: first the canvas fades in, looking like the drawing, then the pompons wake up. */
-const [FADE, WAKING] = [0.5, 5];
+/** Enough for a large Retina screen to be as sharp as the drawing. */
+const MOST_PIXELS = 7e6;
+/**
+ * Seconds. The canvas fades in over the drawing while the pompons slowly turn into paper. Until the drawing is gone, both
+ * have to look alike, so only then the pompons may move in ways the drawing cannot.
+ */
+const [FADE, DRAWING_GONE, WAKING] = [3, 4, 6];
+const LEAVING = 0.6;
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -25,13 +29,15 @@ export function createLivePicture(header: HTMLElement) {
   let seconds = 0;
   let pace: number[] = [];
 
+  header.style.setProperty('--fade', `${FADE}s`);
+
   const resize = () => stage?.resize(header.offsetWidth, header.offsetHeight, sharpness);
 
   const dismiss = () => {
     const leaving = stage;
     stage = undefined;
     header.classList.remove('live');
-    setTimeout(() => leaving?.leave(), 1000 * FADE + 100);
+    setTimeout(() => leaving?.leave(), 1000 * LEAVING + 100);
   };
 
   /** Too slow? Fewer pixels first, and if that does not help, back to the drawing. */
@@ -59,12 +65,16 @@ export function createLivePicture(header: HTMLElement) {
       pace = [];
     },
 
-    /** How long it has been there, and how far awake the pompons are, from 0 to 1. */
-    progress: () => ({ seconds, awake: Math.min(1, Math.max(0, (seconds - FADE) / WAKING)) }),
+    /** How long it has been there; from 0 to 1 how far the pompons are paper, and how freely they move. */
+    progress: () => ({
+      seconds,
+      awake: Math.min(1, seconds / WAKING),
+      free: Math.min(1, Math.max(0, (seconds - DRAWING_GONE) / 3)),
+    }),
 
     draw(pompons: Hanging[], milliseconds: number) {
       if (!stage) return;
-      stage.draw(pompons, seconds, this.progress().awake);
+      stage.draw(pompons, this.progress());
       header.classList.add('live');
       seconds += Math.min(milliseconds, 50) / 1000;
       watchPace(milliseconds);
