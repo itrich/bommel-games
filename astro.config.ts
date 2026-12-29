@@ -7,6 +7,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // The default drops the space between a line's end and a link after it.
   compressHTML: true,
+  // One file less to wait for before the first picture.
+  build: { inlineStylesheets: 'always' },
   env: {
     schema: {
       OPERATOR_NAME: operator,

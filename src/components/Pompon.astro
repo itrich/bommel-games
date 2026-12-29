@@ -1,34 +1,13 @@
 ---
+import { type Colour, tones } from '../bommel/pompon';
+
 /** One paper pompon. Its shape stands once in the page (Page.astro), each only brings its colours. */
 interface Props {
-  colour: keyof typeof COLOURS;
+  colour: Colour;
 }
-
-// Shadow, colour, light.
-const COLOURS = {
-  raspberry: ['#86123a', '#cf2a5b', '#f58aa6'],
-  marigold: ['#b8620c', '#f0a427', '#ffe093'],
-  petrol: ['#0e4a59', '#22869a', '#96d5d8'],
-} as const;
-
-const mix = (from: string, to: string, share: number) =>
-  '#' +
-  [1, 3, 5]
-    .map((at) => {
-      const [a, b] = [from, to].map((colour) => parseInt(colour.slice(at, at + 2), 16)) as [number, number];
-      return Math.round(a + (b - a) * share)
-        .toString(16)
-        .padStart(2, '0');
-    })
-    .join('');
-
-const [dark, main, light] = COLOURS[Astro.props.colour];
-const tones = Array.from({ length: 10 }, (_, tone) =>
-  tone < 4.5 ? mix(dark, main, tone / 4.5) : mix(main, light, (tone - 4.5) / 4.5),
-);
 ---
 
-<svg class="pompon" aria-hidden="true" style={tones.map((tone, index) => `--t${index}:${tone}`).join(';')}>
+<svg class="pompon" aria-hidden="true" style={tones(Astro.props.colour).map((tone, index) => `--t${index}:${tone}`).join(';')}>
   <use href="#bommel"></use>
 </svg>
 

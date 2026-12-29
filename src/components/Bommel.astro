@@ -23,7 +23,7 @@ const HANGING = [
   HANGING.map(({ place, colour }) => (
     <div class:list={['bommel', place]}>
       <div class="thread" data-place={place}>
-        <div class="ball">
+        <div class="ball" data-colour={colour}>
           <Pompon colour={colour} />
         </div>
       </div>
@@ -69,8 +69,20 @@ const HANGING = [
     touch-action: pan-y;
   }
 
+  .ball:active {
+    cursor: grabbing;
+  }
+
   .ball :global(.pompon) {
     rotate: var(--turn, 0deg);
+  }
+
+  /* As soon as the canvas has faded in, the still pictures go. */
+  :global(.live) .shade,
+  :global(.live) .thread::before,
+  :global(.live) .ball :global(.pompon) {
+    visibility: hidden;
+    transition: visibility 0s 0.4s;
   }
 
   /* The closer the pompon is to us, the further away its shadow. */
@@ -113,6 +125,26 @@ const HANGING = [
     --turn: 12deg;
   }
 
+  @media (max-width: 60rem) {
+    .front {
+      --size: 39vw;
+      --x: 1.5vw;
+      --thread: 6vw;
+    }
+
+    .left {
+      --size: 15vw;
+      --x: 45vw;
+      --thread: 3.5vw;
+    }
+
+    .right {
+      --size: 19vw;
+      --x: 0.5vw;
+      --thread: 38vw;
+    }
+  }
+
   @keyframes breeze {
     from {
       rotate: -1.6deg;
@@ -130,39 +162,7 @@ const HANGING = [
 </style>
 
 <script>
-  // Whoever touches a pompon sets it swinging.
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  import { letSwing } from '../bommel/swing';
 
-  for (const ball of document.querySelectorAll<HTMLElement>('.ball')) {
-    const { place } = ball.parentElement!.dataset;
-    const swinging = document.querySelectorAll<HTMLElement>(`[data-place=${place}]`);
-    let angle = 0;
-    let speed = 0;
-    let last = 0;
-
-    const move = (now: number) => {
-      const seconds = Math.min((now - last) / 1000, 0.03);
-      last = now;
-      speed += (-14 * angle - 0.7 * speed) * seconds;
-      angle += speed * seconds;
-      const isMoving = Math.abs(angle) > 0.05 || Math.abs(speed) > 0.05;
-      for (const element of swinging) element.style.rotate = isMoving ? `${angle}deg` : '';
-      if (isMoving) requestAnimationFrame(move);
-      else last = 0;
-    };
-
-    const push = (by: number) => {
-      if (still.matches) return;
-      speed = Math.max(-45, Math.min(45, speed + by));
-      if (last) return;
-      last = performance.now();
-      requestAnimationFrame(move);
-    };
-
-    ball.addEventListener('pointermove', (event) => push(event.movementX * -0.6));
-    ball.addEventListener('pointerdown', (event) => {
-      const { left, width } = ball.getBoundingClientRect();
-      push(event.clientX < left + width / 2 ? -40 : 40);
-    });
-  }
+  letSwing(document.querySelector('header')!);
 </script>

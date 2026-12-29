@@ -2,7 +2,8 @@
 
 Die Seite zu den Spielen, die meine drei Töchter und ich zusammen machen. Das erste ist [Kerker](https://www.kerker.app).
 
-Gebaut mit [Astro](https://astro.build). Heraus kommen reines HTML und CSS, ohne Cookies und ohne Dateien von anderen Anbietern.
+Gebaut mit [Astro](https://astro.build). Heraus kommen HTML, CSS und ein kleines Skript für die Bommel, ohne Cookies und ohne
+Dateien von anderen Anbietern.
 
 ## Ändern
 
@@ -21,10 +22,20 @@ cp .env.example .env
 | Startseite, Impressum, Datenschutz | `src/pages/` |
 | Farben und Schrift | `src/styles/site.css` |
 | Bilder und Schriftdatei | `src/assets/` |
-| Die drei Bommel | gezeichnet von `src/assets/bommel/draw.py`, aufgehängt in `src/components/Bommel.astro` |
+| Die drei Bommel | Form und Farben in `src/bommel/pompon.ts`, Bewegung in `src/bommel/swing.ts`, aufgehängt in `src/components/Bommel.astro` |
 | Ein neues Spiel | in `src/pages/index.astro` ein weiteres `<Game>` einfügen |
 
-Bilder kommen in voller Größe nach `src/assets/`. Astro macht daraus kleinere für Handys.
+Bilder kommen in voller Größe nach `src/assets/`. Astro macht daraus kleinere für Handys. Die Helden vor dem Kerker sind freigestellt,
+ihr Hintergrund ist durchsichtig.
+
+## Die Bommel
+
+Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt `src/bommel/webgl.ts`
+dieselben Bommel dreidimensional darüber. Bei der Zeichnung bleibt es, wenn
+
+- das Gerät keine Grafikkarte, weniger als vier Prozessorkerne oder weniger als 4 GB Speicher meldet,
+- jemand Daten sparen oder keine Bewegung sehen will,
+- die Bilder zu langsam kommen. Dann zeichnet die Seite erst gröber und kehrt danach zur Zeichnung zurück.
 
 ## Impressum und Datenschutz
 
@@ -34,16 +45,13 @@ Veröffentlichen die echten. Fehlt eine, bricht der Lauf ab, und die Seite bleib
 Sie liegen als Secrets im Repo (_Settings → Secrets and variables → Actions_), damit sie auch nicht in den öffentlichen Protokollen
 auftauchen: `OPERATOR_NAME`, `OPERATOR_STREET`, `OPERATOR_CITY`, `OPERATOR_COUNTRY`, `OPERATOR_EMAIL`.
 
-## Eigene Domain verbinden
+## Domain
 
-1. _Settings → Pages → Custom domain_: `bommelgames.de` eintragen und beim Anbieter die
-   [DNS-Einträge von GitHub](https://docs.github.com/de/pages/configuring-a-custom-domain-for-your-github-pages-site) setzen.
-2. _Enforce HTTPS_ einschalten.
-3. _Actions → Veröffentlichen → Run workflow_: Die Seite wird für die neue Adresse gebaut. Erst dort dürfen Suchmaschinen sie
-   aufnehmen, vorher steht `noindex` darin.
+Die Seite läuft unter <https://bommelgames.de>, eingetragen in _Settings → Pages → Custom domain_. Nur dort dürfen Suchmaschinen sie
+aufnehmen, unter jeder anderen Adresse steht `noindex` darin.
 
 ## Lizenzen
 
-- Bild und Schriftzug von Kerker (`src/assets/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), „Kerker
+- Bilder und Schriftzug von Kerker (`src/assets/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), „Kerker
   (https://kerker.app)“
 - Schrift Outfit: SIL Open Font License, Text in `src/assets/fonts/`

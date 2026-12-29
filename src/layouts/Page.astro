@@ -1,7 +1,6 @@
 ---
 import '../styles/site.css';
-import icon from '../assets/bommel/icon.svg';
-import bommel from '../assets/bommel/bommel.svg?raw';
+import { CORE, drawing, silhouette } from '../bommel/pompon';
 import outfit from '../assets/fonts/outfit.woff2?url';
 import Footer from '../components/Footer.astro';
 
@@ -13,6 +12,7 @@ interface Props {
 }
 
 const { title, description, listed } = Astro.props;
+const core = 400 * CORE;
 const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
 ---
 
@@ -26,10 +26,26 @@ const ownDomain = Astro.site?.hostname.endsWith('bommelgames.de');
     {!(listed && ownDomain) && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#d6ebee" />
     <link rel="preload" href={outfit} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href={icon.src} type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}icon.svg`} type="image/svg+xml" />
   </head>
   <body>
-    <div hidden set:html={bommel} />
+    <svg style="display: none">
+      <symbol id="bommel" viewBox="-440 -440 880 880">
+        <circle r={core} class="t0"></circle>
+        {
+          drawing().map(({ outline, fold, tone }) => (
+            <>
+              <path class={`t${tone}`} d={outline} />
+              {fold && <path d={fold} />}
+            </>
+          ))
+        }
+      </symbol>
+      <symbol id="bommel-shade" viewBox="-440 -440 880 880">
+        <circle r="330"></circle>
+        <path d={silhouette()}></path>
+      </symbol>
+    </svg>
     <slot />
     <Footer />
   </body>

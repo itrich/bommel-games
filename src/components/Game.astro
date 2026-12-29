@@ -6,33 +6,33 @@ interface Props {
   name: string;
   logo: ImageMetadata;
   picture: ImageMetadata;
-  /** Where the game can be played. */
-  href: string;
-  /** Where else it will be, for example in a store. */
-  soon?: string;
+  /** Three who stand in front of the picture, cut out. The second one in front. */
+  heroes: ImageMetadata[];
 }
 
-const { name, logo, picture, href, soon } = Astro.props;
+const { name, logo, picture, heroes } = Astro.props;
 ---
 
 <section>
-  <Image
-    class="picture"
-    src={picture}
-    alt=""
-    widths={[768, 1152, 1536]}
-    sizes="(max-width: 48rem) 48rem, 100vw"
-    quality={62}
-  />
+  <div class="scene">
+    <div class="picture">
+      <Image src={picture} alt="" widths={[768, 1280, 1536]} sizes="(max-width: 60rem) 158vw, 100vw" quality={62} />
+      <i></i><i></i>
+    </div>
+    <div class="heroes">
+      {
+        heroes.map((hero) => (
+          <Image src={hero} alt="" widths={[320, 560, 800]} sizes="(max-width: 60rem) 45vw, 25vw" quality={70} />
+        ))
+      }
+    </div>
+  </div>
   <div class="words">
     <h2>
-      <Image class="logo" src={logo} alt={name} widths={[400, 760, 1140]} sizes="26rem" quality={70} />
+      <Image class="logo" src={logo} alt={name} widths={[400, 760, 1140]} sizes="(max-width: 30rem) 90vw, 26rem" quality={70} />
     </h2>
     <slot />
-    <div class="actions">
-      <a href={href}>Jetzt im Browser spielen</a>
-      {soon && <span>{soon}</span>}
-    </div>
+    <div class="actions"><slot name="actions" /></div>
     <small><slot name="note" /></small>
   </div>
 </section>
@@ -42,31 +42,128 @@ const { name, logo, picture, href, soon } = Astro.props;
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: end;
+    flex-direction: column;
+    justify-content: end;
     overflow: hidden;
-    min-height: clamp(40rem, 58vw, 56rem);
+    min-height: clamp(40rem, 56vw, 54rem);
     color: var(--candle);
     background: var(--night);
   }
 
-  .picture {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 58% 30%;
-  }
-
-  /* Dark at the bottom left, so the text can be read and the door still glows. */
-  section::before {
-    content: '';
+  .scene {
     position: absolute;
     inset: 0;
     z-index: -1;
+    container-type: size;
+  }
+
+  /* As large as the scene needs, so the torches keep their place in the picture. */
+  .picture {
+    --width: max(100cqw, 150cqh);
+    position: absolute;
+    top: 0;
+    left: calc((100cqw - var(--width)) * 0.58);
+    width: var(--width);
+    aspect-ratio: 3 / 2;
+  }
+
+  .picture :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The light of the two torches. */
+  i {
+    position: absolute;
+    top: 36%;
+    left: 47.5%;
+    width: 24%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, #ff9d3c73, #ff8a1f2e 45%, #ff8a1f00);
+    mix-blend-mode: screen;
+    animation: flicker 3.1s linear infinite;
+  }
+
+  i + i {
+    left: 66.4%;
+    animation-duration: 2.3s;
+    animation-delay: -1s;
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    13% {
+      opacity: 1;
+    }
+    21% {
+      opacity: 0.6;
+    }
+    38% {
+      opacity: 0.95;
+    }
+    52% {
+      opacity: 0.7;
+    }
+    60% {
+      opacity: 1;
+    }
+    81% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    i {
+      animation: none;
+    }
+  }
+
+  /* Dark at the bottom left, so the text can be read. */
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     background:
-      linear-gradient(#17120f00 35%, #17120fd9 88%), linear-gradient(75deg, #17120fe6 12%, #17120f00 58%);
+      linear-gradient(#17120f00 45%, #17120fcc 92%), linear-gradient(75deg, #17120fe6 12%, #17120f00 55%);
+  }
+
+  .heroes {
+    --size: min(23cqw, 26rem);
+    position: absolute;
+    z-index: 1;
+    right: max(1cqw, (100cqw - 110rem) / 2);
+    bottom: 5cqh;
+    display: flex;
+    align-items: end;
+  }
+
+  .heroes :global(img) {
+    position: relative;
+    width: var(--size);
+    height: auto;
+    filter: drop-shadow(0 0.4rem 0.5rem #000c);
+  }
+
+  .heroes :global(img + img) {
+    margin-left: calc(var(--size) * -0.33);
+  }
+
+  .heroes :global(img:nth-child(2)) {
+    z-index: 1;
+    top: 2.5cqh;
+  }
+
+  /* The ground they stand on. */
+  .heroes::before {
+    content: '';
+    position: absolute;
+    inset: 78% -4% -8% 4%;
+    background: radial-gradient(closest-side, #000b, #0000);
   }
 
   section :global(:focus-visible) {
@@ -76,8 +173,8 @@ const { name, logo, picture, href, soon } = Astro.props;
   .words {
     width: 100%;
     max-width: 82rem;
-    margin: auto auto 0;
-    padding: 10rem var(--side) clamp(2.5rem, 5vw, 4.5rem);
+    margin-inline: auto;
+    padding: 0 var(--side) clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .logo {
@@ -90,7 +187,7 @@ const { name, logo, picture, href, soon } = Astro.props;
   }
 
   .words :global(p) {
-    max-width: 34rem;
+    max-width: min(30rem, 38vw);
     font-size: clamp(1.125rem, 1.7vw, 1.4rem);
   }
 
@@ -98,12 +195,21 @@ const { name, logo, picture, href, soon } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.5rem;
+    gap: 0.75rem 1.75rem;
+    max-width: 42vw;
     margin: 1.75rem 0;
   }
 
-  .actions a {
-    padding: 0.85rem 1.75rem;
+  .actions :global(a) {
+    padding-block: 0.85rem;
+  }
+
+  .words :global(a:hover) {
+    color: var(--yarn);
+  }
+
+  .actions :global(.play) {
+    padding-inline: 1.75rem;
     border-radius: 99rem;
     background: var(--yarn);
     color: #2a1a08;
@@ -112,19 +218,50 @@ const { name, logo, picture, href, soon } = Astro.props;
     transition: background 0.2s;
   }
 
-  .actions a:hover {
+  .actions :global(.play:hover) {
     background: #ffc75c;
+    color: #2a1a08;
   }
 
   small {
     display: block;
-    max-width: 38rem;
+    max-width: min(38rem, 40vw);
     font-size: 1rem;
     font-weight: 350;
     opacity: 0.85;
   }
 
-  small :global(a:hover) {
-    color: var(--yarn);
+  /* Narrow: first the picture, then the words. */
+  @media (max-width: 60rem) {
+    section {
+      min-height: 0;
+    }
+
+    .scene {
+      position: relative;
+      inset: auto;
+      height: 105vw;
+      margin-bottom: -14vw;
+    }
+
+    .words :global(p),
+    .actions,
+    small {
+      max-width: 38rem;
+    }
+
+    .scene::after {
+      background: linear-gradient(#17120f00 60%, #17120f 97%);
+    }
+
+    .heroes {
+      --size: 45cqw;
+      right: 1cqw;
+      bottom: 13cqw;
+    }
+
+    .heroes :global(img + img) {
+      margin-left: -18.5cqw;
+    }
   }
 </style>
