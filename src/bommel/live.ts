@@ -11,7 +11,7 @@ const [WATCHED, WARM_UP] = [50, 10];
 /** Plenty, also for a large screen. */
 const MOST_PIXELS = 3e6;
 /** Seconds: first the canvas fades in, looking like the drawing, then the pompons wake up. */
-const [FADE, WAKING] = [0.5, 2.6];
+const [FADE, WAKING] = [0.5, 5];
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };

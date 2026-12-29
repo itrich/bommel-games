@@ -15,8 +15,8 @@ vec4 toScreen(vec2 spot, float depth) {
 }`;
 
 /**
- * Bends the petals and lights them. `awake` goes from 0 to 1 once: at 0 the pompon looks like the drawing, then a light
- * wanders over it, and petal by petal it turns into paper.
+ * Bends the petals and lights them. `awake` goes from 0 to 1 once: at 0 the pompon looks like the drawing, then it slowly
+ * turns into paper, a little earlier where the light comes from.
  */
 export const PETALS = `#version 300 es
 ${corner}
@@ -31,14 +31,13 @@ ${TO_SCREEN}
 void main() {
   vec3 lookingAt = turn * facing;
   float shaded = .5 - .5 * dot(lookingAt, light);
-  paperness = smoothstep(0., .5, awake * 1.5 - shaded);
+  paperness = smoothstep(0., 1., awake * 1.4 - shaded * .4);
 
   float loose = far * far;      // the tip moves, the foot is tied
   float own = tone * 40.;       // no two petals move alike
   vec3 bent = place;
   bent += loose * wind * (.75 + .25 * sin(seconds * 9. + own * 7.));
   bent += loose * awake * .012 * sin(seconds * 1.7 + own * 5. + facing.zxy * 6.);
-  bent += loose * .09 * sin(paperness * 3.1416) * facing; // it lifts as the light passes
   float touched = finger.w * smoothstep(.75, 0., distance(facing, finger.xyz));
   vec3 aside = normalize(facing - finger.xyz + .001);
   bent += loose * touched * (.16 * aside - .1 * facing + .05 * sin(seconds * 23. + own * 9.));

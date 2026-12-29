@@ -34,7 +34,7 @@ ihr Hintergrund ist durchsichtig.
 ## Die Bommel
 
 Zuerst zeigt die Seite gezeichnete Bommel. Sie stehen als SVG direkt in der Seite und sind sofort da. Danach legt sich ein Bild in WebGL
-darüber, das anfangs genauso aussieht. Dann wandert ein Licht über die Bommel, und Blatt für Blatt werden sie räumlich.
+darüber, das anfangs genauso aussieht und in fünf Sekunden langsam räumlich wird.
 
 | Datei in `src/bommel/` | Aufgabe |
 | --- | --- |
